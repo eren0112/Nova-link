@@ -75,7 +75,7 @@ function onMessage(ws,raw) {
     payload.senderAvatar=String(payload.senderAvatar||'').slice(0,1000);
   }
   if(msg.event==='browser_nav'){
-    if(typeof payload.url!=='string'||!/^https?:\\/\\//i.test(payload.url))return;
+    if(typeof payload.url!=='string'||!/^https?:\/\//i.test(payload.url))return;
     payload.url=payload.url.slice(0,1000); payload.title=String(payload.title||'').slice(0,160);
   }
   if(msg.event==='browser_scroll'){
