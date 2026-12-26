@@ -35,9 +35,11 @@ function getClientId(req) {
   } catch {}
   return crypto.randomUUID();
 }
+const inbox=require('./inbox')(app);
 server.on('upgrade',(req,socket,head)=>{
   try {
     const url=new URL(req.url,'http://localhost');
+    if(url.pathname==='/v2')return inbox(req,socket,head);
     if(url.searchParams.get('app')!==APP_ID)return reject(socket,400,'Bad Request');
     const channel=decodeURIComponent(url.pathname.slice(1));
     const match=/^novalink:v1:room:([A-Z0-9]{6})$/.exec(channel);
@@ -96,3 +98,4 @@ function shutdown(){
   server.close(()=>process.exit(0)); setTimeout(()=>process.exit(1),8000).unref();
 }
 process.on('SIGTERM',shutdown); process.on('SIGINT',shutdown);
+
