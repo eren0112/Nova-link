@@ -1,0 +1,147 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>NovaLink</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242039;background:#e9e7f6;font:16px system-ui}main{max-width:580px;margin:auto;background:#fbfaff;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative}section{display:flex;flex-direction:column;height:100%;padding:24px 20px;overflow:auto}[hidden]{display:none!important}
+header,.row,form{display:flex;align-items:center;gap:10px}header{justify-content:space-between}b{letter-spacing:-.5px}h1{font-size:36px;letter-spacing:-1.7px;margin:26px 0 16px;line-height:1.12}small,p{color:#716d85;line-height:1.5}p{margin:5px 0 20px}button,input{font:inherit;border:0;border-radius:18px;padding:15px 17px;min-width:0}button{background:#6144e4;color:white;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}button:active{transform:scale(.97)}input{flex:1;background:#efedf7;color:inherit;width:100%;border:1px solid transparent}input:focus{outline:2px solid #967bff}.soft{background:#eeebfc;color:#563cc8}.round,.avatar{border-radius:50%;width:46px;height:46px;flex:none;padding:0}.avatar{background:#ffdbbc;display:grid;place-items:center;font-size:21px;color:#7f413d;font-weight:bold}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#intro{background:linear-gradient(155deg,#ede8ff,#fbfaff 62%)}#art{width:100%;height:clamp(140px,36vh,315px);flex:none}#brand{font-size:21px;letter-spacing:-1px}#brand i{background:#6443eb;color:white;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;font-style:normal}#intro form{align-items:stretch;flex-direction:column}#intro small{margin-top:14px}#card{background:linear-gradient(110deg,#302258,#6242c2);border-radius:24px;color:white;padding:18px;justify-content:space-between;margin:24px 0 4px}#card small{color:#e6dfff}#code{font:600 16px monospace;letter-spacing:.5px;user-select:all;margin-top:5px}#card button{background:#ffffff25}#status{font-size:13px;color:#33685e;background:#dcf6eb;padding:7px 11px;border-radius:30px}#list button{background:none;color:inherit;text-align:left;padding:14px 0;width:100%;gap:13px;border-bottom:1px solid #eeeaf6;border-radius:0}.grow{flex:1;min-width:0}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}#list small{font-weight:400}#empty{text-align:center;margin:44px auto;max-width:260px}#chat{padding:0;background:linear-gradient(#f1edff,#faf9ff)}#chat header,#composer{background:#fff;padding:14px 12px;gap:6px}#feed{overflow:auto;flex:1;padding:18px 14px}.bubble{background:white;max-width:83%;width:fit-content;border-radius:20px 20px 20px 5px;padding:11px 15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;line-height:1.4}.mine{margin-left:auto;color:white;background:#6547e4;border-radius:20px 20px 5px 20px}.bubble small{display:block;text-align:right;font-size:11px;margin-top:5px}.mine small{color:#eeeaff}#toast{position:absolute;bottom:92px;left:6%;width:88%;background:#272239;color:white;padding:14px;border-radius:18px;text-align:center;z-index:5}#call{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#533e95,#1d1736 65%);color:white;align-items:center;justify-content:space-between;text-align:center;z-index:3}#call>*{position:relative}#call video{position:absolute;object-fit:cover;inset:0;width:100%;height:100%}#call #local{width:26%;height:23%;inset:auto 16px 110px auto;border-radius:18px;transform:scaleX(-1)}#call h1,#phase{text-shadow:0 1px 7px #16122e}#end{background:#e83c61}#accept{background:#118863}#call button{font-size:14px;padding:14px}#call .row{flex-wrap:wrap;justify-content:center}#chat small{font-size:11px}#intro a{color:#573fc6}
+</style>
+<main>
+<section id=intro>
+<b class=row id=brand><i>✦</i> NovaLink</b>
+<svg id=art viewBox="0 0 340 250" style="stroke:none">
+<defs><linearGradient id=g x2=".8" y2="1"><stop stop-color="#a793ff"/><stop offset="1" stop-color="#5032d7"/></linearGradient></defs>
+<circle cx="170" cy="127" r="111" fill="#e4ddff"/>
+<ellipse cx="170" cy="125" rx="163" ry="67" transform="rotate(-24 170 125)" stroke="#ae98ff"/>
+<g transform="rotate(12 226 140)"><path fill="#ffac80" d="M188 95h69q34 0 34 34v28q0 27-24 32l6 24-38-23h-47q-31 0-31-32v-32q0-31 31-31"/><path fill="white" d="M219 136c-17-27-49 4 0 34 49-30 17-61 0-34"/></g>
+<g transform="rotate(-12 130 98)"><path fill="url(#g)" d="M93 40h80q42 0 42 42v32q0 41-42 41h-44l-50 25 8-26q-38-6-38-41V82q0-42 44-42"/><path stroke="white" stroke-width="9" d="M92 85h80M92 111h50"/></g>
+<path fill="#ff854a" d="M255 18q2 25 26 28-24 3-26 28-3-25-27-28 24-3 27-28"/><circle cx="55" cy="196" r="9" fill="#714aff"/><circle cx="302" cy="89" r="7" fill="#fbb18b"/></svg>
+<h1>Close the distance.</h1><p>Text, talk or meet face to face. Start with a name your friends will recognize.</p>
+<form id=join><input id=nick required maxlength=24 placeholder="Your display name" aria-label="Display name"><button>Get my Nova ID →</button></form>
+<small>Profile and chats stay on this device. Clearing app data resets your ID. Messages aren’t end-to-end encrypted.</small>
+<small id=download><a href="/NovaLink.apk">Download for Android</a></small>
+</section>
+<section id=home hidden><header><b class=row style="font-size:21px">✦ NovaLink</b><span id=status>Connecting…</span></header>
+<div id=card class=row><div><small id=who></small><div id=code>Connecting…</div></div><button id=copy class=round aria-label="Copy ID" data-icon=copy></button></div>
+<header><h1>Messages</h1><button id=plus class=round aria-label="New chat" data-icon=plus></button></header>
+<form id=add><input id=friend placeholder="Enter a friend’s Nova ID" required maxlength=24 aria-label="Friend ID"><button>Chat</button></form>
+<div id=list></div><div id=empty><h2>Say hello 👋</h2><p>Share your ID with a friend, or enter theirs above to start a chat.</p></div></section>
+<section id=chat hidden><header><button class="soft round" id=back data-icon=back aria-label=Back></button><div class=grow><b id=titleName class=cut></b><small id=sub></small></div><button class="soft round" id=audio data-icon=phone aria-label="Voice call"></button><button class="soft round" id=video data-icon=video aria-label="Video call"></button></header>
+<div id=feed></div><form id=composer><input id=msg placeholder="Message" maxlength=2000 autocomplete=off aria-label=Message><button class=round data-icon=send aria-label=Send></button></form></section>
+<section hidden id=call><video autoplay playsinline id=remote></video><video autoplay playsinline muted id=local></video><div><h1 id=caller></h1><div id=phase></div></div><div class=row><button hidden id=accept>Accept</button><button id=mute>Mute</button><button id=cam>Camera off</button><button id=end>End</button></div></section>
+<div hidden id=toast role=status></div></main>
+<script>
+const $=s=>document.getElementById(s),icons={copy:'M9 9h11v12H9zM5 15H3V3h11v2',plus:'M5 12h14M12 5v14',back:'M19 12H5m7-7-7 7 7 7',video:'M3 6h12v12H3zM15 10l6-4v12l-6-4',phone:'M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4C13 24 0 11 4 3Z',send:'M3 3l18 9-18 9 3-9zM6 12h14'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[b.dataset.icon]+'"/></svg>')
+const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('')
+let data=JSON.parse(localStorage.nova||'null')||{secret:random(32),threads:{}},peer='',sock,ready=false,notice,c,last=0
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(notice);notice=setTimeout(()=>$('toast').hidden=true,4000)}
+function save(){try{localStorage.nova=JSON.stringify(data);return true}catch{toast('Storage full. Free space to save messages.');return false}}
+function el(tag,s,cls=''){let e=document.createElement(tag);e.textContent=s;e.className=cls;return e}
+function thread(id){return data.threads[id]??={name:id,rows:[],unread:0}}
+function openChat(id){peer=id;if(id){thread(id).unread=0;save()}render()}
+function render(){
+ $('home').hidden=!!peer;$('chat').hidden=!peer;$('status').textContent=ready?'● Online':'Connecting…'
+ $('who').textContent=data.name+' · My Nova ID';$('code').textContent=data.me||'Connecting…'
+ if(peer){
+ const x=thread(peer);$('titleName').textContent=x.name;$('sub').textContent=ready?(x.name===peer?'Nova ID':peer):'Reconnecting…'
+ const f=$('feed');f.replaceChildren()
+ for(let m of x.rows){const b=el('div',m.body,'bubble'+(m.mine?' mine':''));b.append(el('small',new Date(m.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+(m.mine?' · '+m.state:'')));if(m.state==='Failed')b.onclick=()=>{$('msg').value=m.body;$('msg').focus()};f.append(b)}
+ f.scrollTop=f.scrollHeight
+ }else{
+ $('list').replaceChildren();const entries=Object.entries(data.threads).sort((a,b)=>(b[1].rows.at(-1)?.time||0)-(a[1].rows.at(-1)?.time||0));$('empty').hidden=!!entries.length
+ for(let [id,x] of entries){let b=el('button',''),d=el('div','','grow');d.append(el('b',x.name,'cut'),el('small',x.rows.at(-1)?.body||'Start chatting','cut'));b.append(el('span',x.name[0].toUpperCase(),'avatar'),d,el('span',x.unread||'›'));b.onclick=()=>openChat(id);$('list').append(b)}
+ }}
+function send(type,to,id,body){if(ready&&sock.readyState===1)sock.send(JSON.stringify({type,to,id,body}))}
+function flush(){for(let [to,x] of Object.entries(data.threads))for(let m of x.rows)if(m.mine&&m.state==='Queued')send('text',to,m.id,m.body)}
+function connect(){
+ $('intro').hidden=true;render()
+ const s=sock=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/v2')
+ s.onopen=()=>{last=Date.now();s.send(JSON.stringify({type:'hello',secret:data.secret,name:data.name}))}
+ s.onclose=e=>{ready=false;if(c)finish('Connection lost');render();if(e.code===4001)toast('Active in another tab');else setTimeout(connect,2500)}
+ s.onmessage=e=>{
+ last=Date.now();let m=JSON.parse(e.data),{type,from,id,body}=m
+ if(type==='ready'){data.me=m.me;ready=true;save();flush();render();return}
+ if(type==='pong')return
+ if(type==='text'){
+ let x=thread(from);x.name=m.name
+ if(!x.rows.some(a=>a.id===id&&!a.mine)){x.rows.push(m);if(peer!==from){x.unread++;toast(m.name+' sent a message')}}
+ if(save())send('delivered',from,id)
+ }else if(['sent','delivered','error'].includes(type)){
+ if(m.error){if(c?.id===id)return finish(m.error);toast(m.error)}
+ for(let [key,x] of Object.entries(data.threads)){let a=x.rows.find(a=>a.mine&&a.id===id);if(a&&(!from||key===from)&&a.state!=='Delivered')a.state=m.error?'Failed':type==='sent'?'Sent':'Delivered'}
+ save()
+ }else return signal(m).catch(()=>{if(c?.id===id)finish('Unable to connect',true)})
+ render()
+ }}
+setInterval(()=>{if(ready){if(Date.now()-last>45000)sock.close();else send('ping')}},15000)
+$('join').onsubmit=e=>{e.preventDefault();if(!($('nick').value.trim()))return;data.name=$('nick').value.trim();if(save())connect()}
+$('plus').onclick=()=>$('friend').focus()
+$('copy').onclick=async()=>{if(!data.me)return;try{await navigator.clipboard.writeText(data.me);toast('Nova ID copied')}catch{toast('Hold your ID to copy')}}
+$('add').onsubmit=e=>{e.preventDefault();let id=$('friend').value.toLowerCase().replace(/[ -]/g,'');if(!/^[a-f0-9]{16}$/.test(id)||id===data.me)return toast('Enter your friend’s 16-character ID');$('friend').value='';openChat(id)}
+$('composer').onsubmit=e=>{e.preventDefault();let body=$('msg').value.trim();if(!body)return;let id=random(16),x=thread(peer);x.rows.push({mine:true,body,id,time:Date.now(),state:'Queued'});if(!save()){x.rows.pop();return}send('text',peer,id,body);$('msg').value='';render()}
+window.goBack=$('back').onclick=()=>{if(c)finish('Call ended',true);else if(peer){$('msg').value='';openChat('')}}
+if(navigator.userAgent.includes('; wv)'))$('download').hidden=true
+if(data.name)connect()
+function finish(reason,notify=false){
+ if(!c)return
+ let x=c;c=null;if(notify)send('end',x.to,x.id)
+ clearTimeout(x.timer);clearInterval(x.clock);clearTimeout(x.lost)
+ x.pc?.close();x.stream?.getTracks().forEach(t=>t.stop())
+ $('local').srcObject=$('remote').srcObject=null;$('call').hidden=true;toast(reason)
+}
+function begin(to,id,video,offer){
+ const x=c={to,id,video,offer,ice:[],queue:[]}
+ $('call').hidden=false;$('caller').textContent=thread(to).name
+ $('phase').textContent=offer?'Incoming '+(video?'video':'voice')+' call · '+to:'Starting…'
+ $('accept').hidden=!offer;$('end').textContent=offer?'Decline':'End'
+ $('mute').hidden=$('cam').hidden=true;$('local').hidden=!video;$('mute').textContent='Mute';$('cam').textContent='Camera off'
+ x.timer=setTimeout(()=>{if(c===x)finish('No connection · try another network',true)},50000)
+ if(offer)navigator.vibrate?.([300,120,300])
+ else setup(x)
+}
+async function setup(x){
+ try{
+ $('accept').hidden=true;$('end').textContent='End';$('phase').textContent='Connecting…'
+ let stream=await navigator.mediaDevices.getUserMedia({audio:true,video:x.video?{facingMode:'user',width:{ideal:640}}:false})
+ if(c!==x){stream.getTracks().forEach(t=>t.stop());return}
+ x.stream=stream;$('mute').hidden=false;$('cam').hidden=!x.video
+ $('local').srcObject=stream
+ const pc=x.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})
+ for(let track of stream.getTracks())pc.addTrack(track,stream)
+ pc.ontrack=e=>{if(c===x){$('remote').srcObject=e.streams[0];$('remote').play().catch(()=>toast('Tap video to play audio'))}}
+ pc.onicecandidate=e=>{if(c===x&&e.candidate){if(!x.sent)x.queue.push(e.candidate);else send('ice',x.to,x.id,e.candidate)}}
+ pc.onconnectionstatechange=()=>{
+ if(c!==x)return
+ if(pc.connectionState==='connected'){
+ clearTimeout(x.timer);clearTimeout(x.lost);clearInterval(x.clock);x.start??=Date.now()
+ const tick=()=>{let s=Math.floor((Date.now()-x.start)/1000);$('phase').textContent='Connected · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};tick();x.clock=setInterval(tick,1000)
+ }else if(pc.connectionState==='failed')finish('Call failed · try another network',true)
+ else if(pc.connectionState==='disconnected'){clearInterval(x.clock);$('phase').textContent='Reconnecting…';x.lost=setTimeout(()=>{if(c===x)finish('Disconnected',true)},12000)}
+ }
+ if(x.offer)await description(x,x.offer)
+ await pc.setLocalDescription(x.offer?await pc.createAnswer():await pc.createOffer())
+ if(c!==x)return
+ send(x.offer?'answer':'offer',x.to,x.id,{video:x.video,sdp:pc.localDescription});x.sent=true
+ for(let ice of x.queue)send('ice',x.to,x.id,ice)
+ if(!x.offer)$('phase').textContent='Calling…'
+ }catch(e){if(c===x)finish(e.name==='NotAllowedError'?'Allow microphone and camera access':'Cannot start call. Check media access.',true)}
+}
+async function description(x,sdp){await x.pc.setRemoteDescription(sdp);for(let ice of x.ice)await x.pc.addIceCandidate(ice);x.ice=[]}
+async function signal({type,from,id,name,body}){
+ if(type==='offer'){
+ if(c)return send('busy',from,id)
+ if(body?.sdp?.type!=='offer')return
+ thread(from).name=name;begin(from,id,!!body.video,body.sdp);return
+ }
+ if(!c||c.id!==id||c.to!==from)return
+ if(type==='answer'&&!c.offer)await description(c,body.sdp)
+ if(type==='ice'){if(c.pc?.remoteDescription)await c.pc.addIceCandidate(body);else c.ice.push(body)}
+ if(type==='end'||type==='busy')finish(type==='end'?'Call ended':'Line busy')
+}
+for(let b of ['audio','video'])$(b).onclick=()=>ready?begin(peer,random(16),b==='video'):toast('Wait for reconnection')
+$('remote').onclick=()=>$('remote').play()
+$('accept').onclick=()=>setup(c)
+$('end').onclick=()=>finish('Call ended',true)
+$('mute').onclick=()=>{let t=c.stream.getAudioTracks()[0];t.enabled=!t.enabled;$('mute').textContent=t.enabled?'Mute':'Unmute'}
+$('cam').onclick=()=>{let t=c.stream.getVideoTracks()[0];t.enabled=!t.enabled;$('cam').textContent=t.enabled?'Camera off':'Camera on'}
+window.onpagehide=()=>{if(c)finish('Call ended',true)}
+</script></html>
