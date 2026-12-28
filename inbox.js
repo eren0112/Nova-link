@@ -3,6 +3,7 @@ const {WebSocketServer}=require('ws')
 const Redis=require('ioredis')
 module.exports=app=>{
  const db=new Redis(process.env.INBOX_URL,{maxRetriesPerRequest:1,enableOfflineQueue:false})
+ require('./accounts')(app,db)
  db.on('error',()=>console.warn('Inbox unavailable'))
  db.on('ready',()=>console.log('Inbox ready'))
  const online=new Map(), hub=new WebSocketServer({noServer:true,maxPayload:48000})
@@ -62,3 +63,4 @@ module.exports=app=>{
   hub.handleUpgrade(req,socket,head,attach)
  }
 }
+
